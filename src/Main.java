@@ -32,21 +32,21 @@ public class Main {
     }
 
     public static int[] DM_DFS(int[][] GraphMatrix_1, int n) {
-        boolean[] visited = new boolean[n + 1];
-        int[] visitOrder = new int[n];
-        int visitCount = recursiveVisit(GraphMatrix_1, n, 1, visited, visitOrder, 0);
-        return Arrays.copyOf(visitOrder, visitCount);
+        boolean[] v = new boolean[n + 1]; // visited 배열(방문했는지)
+        int[] o = new int[n]; // order 배열(방문순서)
+        int next = recursiveVisit(GraphMatrix_1, n, 1, v, o, 0); // o에 다음으로 쓸 칸 번호 (= 방문한 정점 수)
+        return Arrays.copyOf(o, next);
     }
 
-    private static int recursiveVisit(int[][] GraphMatrix_1, int n, int current, boolean[] visited, int[] visitOrder, int visitCount) {
-        visited[current] = true;
-        visitOrder[visitCount++] = current;
-        for (int neighbor = 1; neighbor <= n; neighbor++) {
-            if (GraphMatrix_1[current][neighbor] != 0 && !visited[neighbor]) {
-                visitCount = recursiveVisit(GraphMatrix_1, n, neighbor, visited, visitOrder, visitCount);
+    private static int recursiveVisit(int[][] GraphMatrix_1, int n, int x, boolean[] v, int[] o, int next) {
+        v[x] = true;  //x는 현재 정점
+        o[next++] = x; //
+        for (int y = 1; y <= n; y++) {  // y는 이웃 정점들로, 이웃 정점들을 순회한다.
+            if (GraphMatrix_1[x][y] != 0 && !v[y]) {
+                next = recursiveVisit(GraphMatrix_1, n, y, v, o, next);
             }
         }
-        return visitCount;
+        return next;
     }
 
     public static int[] DM_BFS(int[][] GraphMatrix_1, int n) {
