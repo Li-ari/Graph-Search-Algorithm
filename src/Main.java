@@ -265,8 +265,8 @@ public class Main {
     }
 
     public static void processGraph2() throws FileNotFoundException {
-        int[][][] answer = Solution("input2.txt");
-        DM_SP(answer);
+        int[][][] GraphMatrix_2 = Solution("input2.txt");
+        DM_SP(GraphMatrix_2);
     }
 
     public static void runAll() throws IOException {
