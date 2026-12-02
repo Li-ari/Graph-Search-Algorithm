@@ -171,7 +171,7 @@ public class Main {
         return answer;
     }
 
-    public static void Dijkstra_Algorithm(int[][][] matrix)
+    public static void DM_SP(int[][][] matrix)
     {
         final int INF = Integer.MAX_VALUE;
 
@@ -262,11 +262,6 @@ public class Main {
 
             System.out.println("==============================");
         }
-    }
-
-    // 기존 메서드를 변경하지 않고 과제 지정 함수명을 연결
-    public static void DM_SP(int[][][] GraphMatrix_2) {
-        Dijkstra_Algorithm(GraphMatrix_2);
     }
 
     public static void processGraph2() throws FileNotFoundException {
