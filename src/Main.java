@@ -240,7 +240,7 @@ public class Main {
                 }
 
                 if (dist[target] == INF) {
-                    System.out.println("정점 ["+target+1+"]: 도달 불가");
+                    System.out.println("정점 ["+(target+1)+"]: 도달 불가");
                     continue;
                 }
 
