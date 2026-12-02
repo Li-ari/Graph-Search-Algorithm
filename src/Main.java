@@ -270,7 +270,7 @@ public class Main {
     }
 
     public static void processGraph2() throws FileNotFoundException {
-        int[][][] answer = Solution("res/input2.txt");
+        int[][][] answer = Solution("input2.txt");
         DM_SP(answer);
     }
 
