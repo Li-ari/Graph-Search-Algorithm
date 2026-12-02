@@ -34,13 +34,13 @@ public class Main {
     public static int[] DM_DFS(int[][] GraphMatrix_1, int n) {
         boolean[] v = new boolean[n + 1]; // visited 배열(방문했는지)
         int[] o = new int[n]; // order 배열(방문순서)
-        int next = recursiveVisit(GraphMatrix_1, n, 1, v, o, 0); // o에 다음으로 쓸 칸 번호 (= 방문한 정점 수)
-        return Arrays.copyOf(o, next);
+        recursiveVisit(GraphMatrix_1, n, 1, v, o, 0); // 정점 1부터 탐색 시작, o의 0번 칸을 next로 넘김.
+        return o;
     }
 
     private static int recursiveVisit(int[][] GraphMatrix_1, int n, int x, boolean[] v, int[] o, int next) {
         v[x] = true;  //x는 현재 정점
-        o[next++] = x; //
+        o[next++] = x; // next는 방문한 정점 개수이자, o 배열의 index이다.
         for (int y = 1; y <= n; y++) {  // y는 이웃 정점들로, 이웃 정점들을 순회한다.
             if (GraphMatrix_1[x][y] != 0 && !v[y]) {
                 next = recursiveVisit(GraphMatrix_1, n, y, v, o, next);
